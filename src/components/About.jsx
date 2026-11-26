@@ -2,12 +2,13 @@
 
 import React from "react";
 import { FaCode, FaAward, FaGlobe, FaArrowRight } from "react-icons/fa";
+import { projects } from "@/data/projects";
 
 const About = () => {
     const stats = [
         {
             icon: <FaCode />,
-            count: "6",
+            count: String(projects.length),
             label: "TOTAL PROJECTS",
             desc: "Innovative web & mobile solutions crafted"
         },

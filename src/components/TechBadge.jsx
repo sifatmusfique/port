@@ -23,6 +23,8 @@ import {
     SiSocketdotio,
     SiStripe,
     SiRedux,
+    SiCplusplus,
+    SiCmake,
 } from "react-icons/si";
 import { FaBolt, FaTerminal, FaNetworkWired, FaEye, FaCode } from "react-icons/fa";
 
@@ -62,6 +64,11 @@ const techMeta = {
     "rest api": { icon: FaNetworkWired, color: "#38BDF8", bg: "rgba(56, 189, 248, 0.15)" },
     chromium: { icon: FaBolt, color: "#3B82F6", bg: "rgba(59, 130, 246, 0.15)" },
     "responsive ui": { icon: FaCode, color: "#8B5CF6", bg: "rgba(139, 92, 246, 0.15)" },
+    "c++": { icon: SiCplusplus, color: "#00599C", bg: "rgba(0, 89, 156, 0.15)" },
+    "c++17": { icon: SiCplusplus, color: "#00599C", bg: "rgba(0, 89, 156, 0.15)" },
+    cmake: { icon: SiCmake, color: "#064F8C", bg: "rgba(6, 79, 140, 0.15)" },
+    "data structures": { icon: FaCode, color: "#A855F7", bg: "rgba(168, 85, 247, 0.15)" },
+    "http/json": { icon: FaNetworkWired, color: "#38BDF8", bg: "rgba(56, 189, 248, 0.15)" },
 };
 
 export default function TechBadge({ name, size = "sm" }) {

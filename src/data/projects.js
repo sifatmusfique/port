@@ -196,5 +196,38 @@ export const projects = [
             { step: "03. Animation Loop", desc: "Performant GPU-accelerated CSS keyframes and hover transitions" },
             { step: "04. Fast Asset Build", desc: "Optimized Vite bundling for sub-second first contentful paint" }
         ]
+    },
+    {
+        id: "smartlibrary",
+        title: "SmartLibrary",
+        category: "Systems & Backend",
+        badge: "⚙️ Zero-STL C++17",
+        description: "A C++17 library management system built on four custom-implemented core data structures with zero STL containers, a CLI, and an optional loopback web visualizer.",
+        about: "Engineered in C++17 without relying on STL containers or <algorithm> substitutes for core storage, SmartLibrary implements four foundational data structures from scratch: a bounded raw-array BookCatalogue with dense left-shift deletion, a singly linked HistoryList with monotonic 64-bit transaction IDs and failure-atomic pre-allocation, a LIFO ReturnStack, and a circular FIFO RequestQueue. Paired with a unified LibraryManager engine, interactive ConsoleUI, 235 passing test assertions across 5 CTest suites, and a loopback HTTP/JSON adapter powering a live HTML/CSS/JS visualizer.",
+        tech: ["C++17", "CMake", "Data Structures", "HTTP/JSON", "JavaScript"],
+        image: "/projects/smartlibrary.jpg",
+        command: "git clone https://github.com/sifatmusfique/SmartLibrary.git",
+        links: {
+            github: "https://github.com/sifatmusfique/SmartLibrary",
+            live: "https://github.com/sifatmusfique/SmartLibrary"
+        },
+        metrics: [
+            { label: "Data Structures", value: "4 Custom" },
+            { label: "Test Assertions", value: "235 / 235" },
+            { label: "STL Storage", value: "Zero" }
+        ],
+        features: [
+            "Bounded BookCatalogue Raw Array with Left-Shift Deletion",
+            "Singly Linked HistoryList with 64-bit Transaction IDs",
+            "LIFO ReturnStack & Circular FIFO RequestQueue",
+            "Loopback C++ HTTP/JSON Server & Live Web Visualizer",
+            "5 CTest Suites Covering T01–T38 (235/235 Passing)"
+        ],
+        architecture: [
+            { step: "01. Interface Layer", desc: "Routes commands from ConsoleUI or the browser dashboard via HttpServer & JsonApiAdapter" },
+            { step: "02. Manager Arbitration", desc: "LibraryManager validates IDs and pre-allocates history nodes for atomic operations" },
+            { step: "03. Custom Data Structures", desc: "Manages state across BookCatalogue, HistoryList, ReturnStack, and circular RequestQueue" },
+            { step: "04. Live Telemetry & Tests", desc: "Streams state snapshots to the web visualizer and verifies invariants via CTest" }
+        ]
     }
 ];
