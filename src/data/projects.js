@@ -1,5 +1,38 @@
 export const projects = [
     {
+        id: "fetchbird",
+        title: "FetchBird",
+        category: "Systems & Backend",
+        badge: "🦀 Rust + Compose",
+        description: "Open-source, privacy-first Android download manager powered by a multi-connection Rust engine, Jetpack Compose UI, SAF storage, and yt-dlp/FFmpeg.",
+        about: "FetchBird separates high-throughput transfer engineering from UI rendering: native Rust crates handle byte-range segmentation (1–16 parallel connections), HTTP/TLS via rustls, crash-safe SQLite WAL staging recovery, and SHA-256 verification over UniFFI + JNA bindings, while Kotlin and Jetpack Compose render a responsive Material 3 interface with zero telemetry and strict Android Storage Access Framework (SAF) file commits.",
+        tech: ["Rust", "Kotlin", "Jetpack Compose", "Android", "FFmpeg"],
+        image: "/projects/fetchbird.jpg",
+        command: "git clone https://github.com/sifatmusfique/FetchBird.git",
+        links: {
+            github: "https://github.com/sifatmusfique/FetchBird",
+            live: "https://github.com/sifatmusfique/FetchBird"
+        },
+        metrics: [
+            { label: "Native Engine", value: "Rust + UniFFI" },
+            { label: "Connections", value: "1–16 Parallel" },
+            { label: "UI Frame P90", value: "10ms (120Hz)" }
+        ],
+        features: [
+            "Multi-Connection Byte-Range Rust Engine (1–16 Threads)",
+            "Crash-Safe SQLite WAL & Dynamic Segment Balancing",
+            "Built-in yt-dlp + FFmpeg Extraction & WebView Sniffer",
+            "Material 3 Jetpack Compose UI with Share Sheet Overlay",
+            "Scoped SAF Storage Commits, SHA-256 & Auth Vault"
+        ],
+        architecture: [
+            { step: "01. Compose & Share UI", desc: "Captures links via Material 3 sheets, clipboard detection, or Android Share overlay" },
+            { step: "02. UniFFI Bridge", desc: "Marshals transfer state and telemetry between Kotlin TransferEngine and Rust FFI" },
+            { step: "03. Rust Transfer Core", desc: "Executes parallel byte-range rustls streams with SQLite WAL staging recovery" },
+            { step: "04. SAF Atomic Commit", desc: "Verifies SHA-256 integrity and commits staged files via Android Storage Access Framework" }
+        ]
+    },
+    {
         id: "taskpulse",
         title: "TaskPulse",
         category: "Systems & Backend",

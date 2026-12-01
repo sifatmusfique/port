@@ -25,6 +25,11 @@ import {
     SiRedux,
     SiCplusplus,
     SiCmake,
+    SiRust,
+    SiKotlin,
+    SiAndroid,
+    SiJetpackcompose,
+    SiFfmpeg,
 } from "react-icons/si";
 import { FaBolt, FaTerminal, FaNetworkWired, FaEye, FaCode } from "react-icons/fa";
 
@@ -69,6 +74,12 @@ const techMeta = {
     cmake: { icon: SiCmake, color: "#064F8C", bg: "rgba(6, 79, 140, 0.15)" },
     "data structures": { icon: FaCode, color: "#A855F7", bg: "rgba(168, 85, 247, 0.15)" },
     "http/json": { icon: FaNetworkWired, color: "#38BDF8", bg: "rgba(56, 189, 248, 0.15)" },
+    rust: { icon: SiRust, color: "#F97316", bg: "rgba(249, 115, 22, 0.15)" },
+    kotlin: { icon: SiKotlin, color: "#7F52FF", bg: "rgba(127, 82, 255, 0.15)" },
+    android: { icon: SiAndroid, color: "#3DDC84", bg: "rgba(61, 220, 132, 0.15)" },
+    "jetpack compose": { icon: SiJetpackcompose, color: "#4285F4", bg: "rgba(66, 133, 244, 0.15)" },
+    ffmpeg: { icon: SiFfmpeg, color: "#007808", bg: "rgba(0, 120, 8, 0.2)" },
+    uniffi: { icon: FaBolt, color: "#14B8A6", bg: "rgba(20, 184, 166, 0.15)" },
 };
 
 export default function TechBadge({ name, size = "sm" }) {
