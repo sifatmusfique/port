@@ -1,68 +1,67 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
+    SiRust,
+    SiCplusplus,
     SiTypescript,
-    SiReact,
+    SiKotlin,
+    SiNextdotjs,
+    SiSqlite,
     SiNodedotjs,
     SiPython,
-    SiPhp,
-    SiNextdotjs,
-    SiTailwindcss,
-    SiSqlite,
-    SiPuppeteer,
 } from "react-icons/si";
-import { FaBolt, FaTerminal, FaShieldAlt, FaMicrochip } from "react-icons/fa";
+import { FaBolt, FaShieldAlt, FaMicrochip } from "react-icons/fa";
 
 const orbitingSkills = [
     {
-        name: "TypeScript",
-        icon: SiTypescript,
-        color: "#38BDF8",
-        bg: "rgba(56, 189, 248, 0.15)",
+        name: "Rust",
+        icon: SiRust,
+        color: "#F97316",
+        bg: "rgba(249, 115, 22, 0.15)",
         angle: 0,
         radius: 140,
         delay: "0s",
     },
     {
-        name: "React 19",
-        icon: SiReact,
-        color: "#61DAFB",
-        bg: "rgba(97, 218, 251, 0.15)",
+        name: "C++17",
+        icon: SiCplusplus,
+        color: "#38BDF8",
+        bg: "rgba(56, 189, 248, 0.15)",
         angle: 45,
         radius: 175,
         delay: "-3s",
     },
     {
-        name: "Node.js",
-        icon: SiNodedotjs,
-        color: "#4ADE80",
-        bg: "rgba(74, 222, 128, 0.15)",
+        name: "TypeScript",
+        icon: SiTypescript,
+        color: "#3178C6",
+        bg: "rgba(49, 120, 198, 0.15)",
         angle: 90,
         radius: 140,
         delay: "-6s",
+    },
+    {
+        name: "Kotlin",
+        icon: SiKotlin,
+        color: "#A78BFA",
+        bg: "rgba(167, 139, 250, 0.15)",
+        angle: 135,
+        radius: 175,
+        delay: "-9s",
     },
     {
         name: "Next.js 16",
         icon: SiNextdotjs,
         color: "#FFFFFF",
         bg: "rgba(255, 255, 255, 0.12)",
-        angle: 135,
-        radius: 175,
-        delay: "-9s",
-    },
-    {
-        name: "Python",
-        icon: SiPython,
-        color: "#60A5FA",
-        bg: "rgba(96, 165, 250, 0.15)",
         angle: 180,
         radius: 140,
         delay: "-12s",
     },
     {
-        name: "Puppeteer",
-        icon: SiPuppeteer,
+        name: "SQLite WAL",
+        icon: SiSqlite,
         color: "#2DD4BF",
         bg: "rgba(45, 212, 191, 0.15)",
         angle: 225,
@@ -70,19 +69,19 @@ const orbitingSkills = [
         delay: "-15s",
     },
     {
-        name: "SQLite WAL",
-        icon: SiSqlite,
-        color: "#38BDF8",
-        bg: "rgba(56, 189, 248, 0.15)",
+        name: "Node.js",
+        icon: SiNodedotjs,
+        color: "#4ADE80",
+        bg: "rgba(74, 222, 128, 0.15)",
         angle: 270,
         radius: 140,
         delay: "-18s",
     },
     {
-        name: "PHP 8.2+",
-        icon: SiPhp,
-        color: "#A78BFA",
-        bg: "rgba(167, 139, 250, 0.15)",
+        name: "Python",
+        icon: SiPython,
+        color: "#60A5FA",
+        bg: "rgba(96, 165, 250, 0.15)",
         angle: 315,
         radius: 175,
         delay: "-21s",
@@ -219,13 +218,13 @@ export default function SkillsHeroVisual() {
             {/* Floating Live Badge Top Right */}
             <div className="absolute top-2 right-0 px-3 py-1.5 rounded-xl bg-black/60 border border-purple-500/30 backdrop-blur-md shadow-lg text-[11px] text-gray-300 flex items-center gap-2 pointer-events-none animate-float">
                 <FaShieldAlt className="text-purple-400 text-xs" />
-                <span>Security &amp; Automation</span>
+                <span>Rust &amp; C++17 Systems</span>
             </div>
 
             {/* Floating Live Badge Bottom Left */}
             <div className="absolute bottom-2 left-0 px-3 py-1.5 rounded-xl bg-black/60 border border-cyan-500/30 backdrop-blur-md shadow-lg text-[11px] text-gray-300 flex items-center gap-2 pointer-events-none animate-float animation-delay-2000">
                 <FaMicrochip className="text-cyan-400 text-xs" />
-                <span>Zero-Redis Architecture</span>
+                <span>Zero-Redis &amp; SAF Engines</span>
             </div>
         </div>
     );

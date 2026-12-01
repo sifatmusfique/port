@@ -6,25 +6,35 @@ import "aos/dist/aos.css";
 
 export default function AosInit() {
     useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
         AOS.init({
-            duration: 1000,
-            easing: 'ease-out-cubic',
+            duration: 700,
+            easing: "ease-out-cubic",
             delay: 0,
-            once: false,
-            mirror: true,
-            anchorPlacement: 'top-bottom',
-            offset: 0, // Trigger immediately when element is in view
+            once: true,
+            mirror: false,
+            anchorPlacement: "top-bottom",
+            offset: 20,
         });
 
-        // Refresh immediately to detect elements
         AOS.refresh();
 
+        let resizeTimer = null;
         const handleResize = () => {
-            AOS.refresh();
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                AOS.refresh();
+            }, 200);
         };
 
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
+        window.addEventListener("resize", handleResize, { passive: true });
+        return () => {
+            if (resizeTimer) clearTimeout(resizeTimer);
+            window.removeEventListener("resize", handleResize);
+        };
     }, []);
 
     return null;

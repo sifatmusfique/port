@@ -345,7 +345,12 @@ export default function SkillsSection() {
     return (
         <section id="skills" className="py-24 relative z-10 overflow-hidden">
             {/* Ambient Lighting & Background Accents */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-r from-cyan-600/10 via-purple-600/10 to-pink-600/10 blur-[130px] rounded-full pointer-events-none -z-10" />
+            <div
+                className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[640px] h-[340px] rounded-full pointer-events-none -z-10"
+                style={{
+                    background: "radial-gradient(ellipse at center, rgba(6, 182, 212, 0.12), rgba(168, 85, 247, 0.08) 45%, transparent 72%)",
+                }}
+            />
 
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header */}

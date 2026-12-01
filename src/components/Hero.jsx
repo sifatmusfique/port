@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
-import { FaGithub, FaLinkedin, FaChessKnight, FaWikipediaW } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaChessKnight, FaWikipediaW, FaArrowRight } from "react-icons/fa";
 import SkillsHeroVisual from "./SkillsHeroVisual";
 
 const phrases = [
     "Computer Science & Engg. Student",
-    "Tech Enthusiast",
-    "System Architect"
+    "Systems & Infrastructure Builder",
+    "AI & FaaS Researcher"
 ];
 
 const Hero = () => {
@@ -19,6 +19,7 @@ const Hero = () => {
     React.useEffect(() => {
         const i = loopNum % phrases.length;
         const fullText = phrases[i];
+        let pauseTimer = null;
 
         const handleType = () => {
             setText(isDeleting
@@ -30,7 +31,7 @@ const Hero = () => {
             setTypingSpeed(isDeleting ? 30 : 50);
 
             if (!isDeleting && text === fullText) {
-                setTimeout(() => setIsDeleting(true), 1500); // Pause at end of word
+                pauseTimer = setTimeout(() => setIsDeleting(true), 1500);
             } else if (isDeleting && text === "") {
                 setIsDeleting(false);
                 setLoopNum(loopNum + 1);
@@ -38,30 +39,30 @@ const Hero = () => {
         };
 
         const timer = setTimeout(handleType, typingSpeed);
-        return () => clearTimeout(timer);
-    }, [text, isDeleting, loopNum, phrases, typingSpeed]);
+        return () => {
+            clearTimeout(timer);
+            if (pauseTimer) clearTimeout(pauseTimer);
+        };
+    }, [text, isDeleting, loopNum, typingSpeed]);
 
     return (
         <section id="home" className="min-h-[auto] md:min-h-screen flex items-center justify-center pt-24 pb-8 md:pt-20 md:pb-0 relative overflow-hidden border-none outline-none">
-            {/* Background Glows */}
-            {/* Background Glows - Removed to fix lighting difference with About section */}
-
             <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
 
                 {/* Left Content */}
                 <div className="text-left space-y-6 z-10 animate-fade-right">
-                    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.2)] bg-cyan-950/30 backdrop-blur-xl hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all cursor-default group">
+                    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.18)] bg-cyan-950/30 backdrop-blur-xl hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.35)] transition-all cursor-default group">
                         <span className="relative flex h-2.5 w-2.5">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                         </span>
                         <span className="text-cyan-200 text-[13px] font-semibold tracking-wide flex items-center gap-1.5">
-                            Available for Novel Projects & Research
+                            Available for Novel Projects &amp; Research
                         </span>
                     </div>
 
                     <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-                        Software Developer & <br />
+                        Software Developer &amp; <br />
                         <span className="bg-gradient-to-r from-cyan-300 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent animate-gradient-x bg-300% drop-shadow-[0_0_10px_rgba(139,92,246,0.3)]">
                             Researcher
                         </span>
@@ -77,40 +78,36 @@ const Hero = () => {
                         <p className="block">I architect scalable computational infrastructures and craft intuitive user experiences using modern technologies.</p>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 pt-2 mb-8 w-full">
-                        {["React", "Javascript", "Node.js", "PostgreSQL"].map((tech, index) => (
+                    <div className="flex flex-wrap gap-2.5 pt-2 mb-8 w-full">
+                        {["Rust", "C++17", "TypeScript", "Kotlin", "Next.js"].map((tech, index) => (
                             <span
                                 key={index}
-                                className="px-5 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-sm text-gray-300 hover:bg-white/10 hover:border-cyan-500/50 hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-default"
+                                className="px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md text-xs font-mono text-gray-300 hover:border-cyan-400/50 hover:text-cyan-200 transition-all cursor-default"
                             >
                                 {tech}
                             </span>
                         ))}
                     </div>
 
-                    <div className="flex flex-row gap-4 md:gap-6 w-full">
+                    <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                         <a
                             href="#portfolio"
-                            className="bg-white/5 backdrop-blur-md px-6 md:px-10 py-3 rounded-xl border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.2)] hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(6,182,212,0.4)] transition-all group relative overflow-hidden flex-1 text-center justify-center"
+                            className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-semibold shadow-[0_0_25px_rgba(6,182,212,0.3)] hover:shadow-[0_0_35px_rgba(6,182,212,0.5)] hover:-translate-y-0.5 transition-all group flex items-center justify-center gap-2.5"
                         >
-                            <span className="relative z-10 font-semibold text-white flex items-center justify-center gap-2 group-hover:scale-105 transition-transform">
-                                Projects <FaGithub className="text-cyan-400 group-hover:text-white transition-colors" />
-                            </span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-cyan-600/20 via-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <span>Explore Projects</span>
+                            <FaArrowRight className="text-sm group-hover:translate-x-1 transition-transform" />
                         </a>
                         <a
                             href="#contact"
-                            className="bg-white/5 backdrop-blur-md px-6 md:px-10 py-3 rounded-xl border border-fuchsia-500/30 shadow-[0_0_20px_rgba(192,38,211,0.2)] hover:border-fuchsia-400 hover:shadow-[0_0_35px_rgba(192,38,211,0.4)] transition-all group relative overflow-hidden flex-1 text-center justify-center"
+                            className="px-8 py-3.5 rounded-xl bg-white/[0.04] backdrop-blur-md border border-white/15 text-gray-200 font-semibold hover:border-fuchsia-400/60 hover:bg-fuchsia-500/10 hover:text-white hover:-translate-y-0.5 transition-all group flex items-center justify-center gap-2.5"
                         >
-                            <span className="relative z-10 font-semibold text-white flex items-center justify-center gap-2 group-hover:scale-105 transition-transform">
-                                Contact <FaLinkedin className="text-fuchsia-400 group-hover:text-white transition-colors" />
-                            </span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-fuchsia-600/20 via-pink-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <span>Contact Me</span>
+                            <FaLinkedin className="text-fuchsia-400 group-hover:text-white transition-colors" />
                         </a>
                     </div>
 
                     {/* Socials */}
-                    <div className="flex items-center gap-4 pt-6">
+                    <div className="flex items-center gap-3.5 pt-4">
                         {[
                             { icon: <FaGithub />, href: "https://github.com/sifatmusfique" },
                             { icon: <FaLinkedin />, href: "https://linkedin.com/in/sifatmusfique-dev" },
@@ -122,8 +119,8 @@ const Hero = () => {
                                 href={social.href}
                                 rel={social.rel}
                                 target="_blank"
-                                aria-label={`Connect on ${social.href.split('://')[1].split('/')[0]}`} // Simple extraction for label
-                                className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/5 border border-[#7042f8]/60 shadow-[0_0_15px_rgba(112,66,248,0.4)] hover:bg-white/10 hover:border-blue-500/60 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] text-gray-400 hover:text-white transition-all hover:-translate-y-1"
+                                aria-label={`Connect on ${social.href.split('://')[1].split('/')[0]}`}
+                                className="w-11 h-11 flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10 hover:bg-cyan-500/10 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.25)] text-gray-400 hover:text-white transition-all hover:-translate-y-1"
                             >
                                 {social.icon}
                             </a>

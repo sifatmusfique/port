@@ -30,8 +30,8 @@ export default function ProjectDetailInteractive({ project }) {
     };
 
     return (
-        <main className="min-h-screen pt-28 pb-20 px-6 relative z-10">
-            <div className="max-w-6xl mx-auto space-y-12">
+        <main className="min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 relative z-10">
+            <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
                 {/* Top Navigation */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
@@ -66,11 +66,11 @@ export default function ProjectDetailInteractive({ project }) {
 
                 {/* Interactive Key Metrics Cards */}
                 {project.metrics && project.metrics.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                         {project.metrics.map((metric, i) => (
                             <div
                                 key={i}
-                                className="glass-liquid p-5 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all text-center relative overflow-hidden group hover:shadow-[0_0_25px_rgba(6,182,212,0.15)]"
+                                className="glass-liquid p-5 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all text-center relative overflow-hidden group hover:shadow-[0_0_25px_rgba(6,182,212,0.15)] min-w-0"
                             >
                                 <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-cyan-500/5 rounded-full blur-xl group-hover:bg-cyan-500/15 transition-colors" />
                                 <span className="text-xs text-gray-400 uppercase tracking-wider font-semibold block mb-1">
@@ -85,9 +85,9 @@ export default function ProjectDetailInteractive({ project }) {
                 )}
 
                 {/* Main Content Grid: Visuals + Details */}
-                <div className="grid lg:grid-cols-12 gap-10 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                     {/* Left Column (5 cols): Media & Action CTAs */}
-                    <div className="lg:col-span-5 space-y-6 sticky top-28">
+                    <div className="lg:col-span-5 min-w-0 space-y-6 lg:sticky lg:top-28">
                         {/* Project Image Showcase */}
                         <div className="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/80 shadow-2xl relative group">
                             <div className="relative aspect-video w-full overflow-hidden">
@@ -112,8 +112,8 @@ export default function ProjectDetailInteractive({ project }) {
                                     </span>
                                     <span className="text-[11px] text-gray-500">Terminal</span>
                                 </div>
-                                <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/60 border border-white/5 font-mono text-xs">
-                                    <span className="text-cyan-300 truncate select-all">{project.command}</span>
+                                <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/60 border border-white/5 font-mono text-xs min-w-0">
+                                    <span className="text-cyan-300 truncate select-all min-w-0 flex-1">{project.command}</span>
                                     <button
                                         onClick={handleCopy}
                                         className="p-2 rounded-lg bg-white/10 hover:bg-cyan-500 hover:text-black text-gray-300 transition-all flex items-center gap-1.5 flex-shrink-0 text-xs font-sans font-semibold"
@@ -136,7 +136,7 @@ export default function ProjectDetailInteractive({ project }) {
                         )}
 
                         {/* Action Buttons */}
-                        <div className="flex flex-col sm:flex-row gap-3">
+                        <div className="flex flex-col sm:flex-row gap-3 w-full">
                             <a
                                 href={project.links.github}
                                 target="_blank"
@@ -162,9 +162,9 @@ export default function ProjectDetailInteractive({ project }) {
                     </div>
 
                     {/* Right Column (7 cols): Architecture, About, Tech, Features */}
-                    <div className="lg:col-span-7 space-y-8">
+                    <div className="lg:col-span-7 min-w-0 space-y-6 sm:space-y-8">
                         {/* About the Engineering */}
-                        <div className="glass-liquid p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
+                        <div className="glass-liquid p-5 sm:p-8 rounded-3xl border border-white/10 space-y-4">
                             <div className="flex items-center gap-2.5 text-white font-bold text-xl">
                                 <span className="w-2 h-6 rounded-full bg-gradient-to-b from-cyan-400 to-blue-500" />
                                 <h3>Engineering Background & Purpose</h3>
@@ -176,7 +176,7 @@ export default function ProjectDetailInteractive({ project }) {
 
                         {/* System Architecture Pipeline (if available) */}
                         {project.architecture && project.architecture.length > 0 && (
-                            <div className="glass-liquid p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6">
+                            <div className="glass-liquid p-5 sm:p-8 rounded-3xl border border-white/10 space-y-6">
                                 <div className="flex items-center gap-2.5 text-white font-bold text-xl">
                                     <FaCogs className="text-cyan-400" />
                                     <h3>System Architecture & Workflow</h3>
@@ -205,7 +205,7 @@ export default function ProjectDetailInteractive({ project }) {
                         )}
 
                         {/* Technologies Used with Rich Icons */}
-                        <div className="glass-liquid p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
+                        <div className="glass-liquid p-5 sm:p-8 rounded-3xl border border-white/10 space-y-4">
                             <div className="flex items-center gap-2.5 text-white font-bold text-xl">
                                 <FaLayerGroup className="text-purple-400" />
                                 <h3>Core Technologies & Protocols</h3>
@@ -218,7 +218,7 @@ export default function ProjectDetailInteractive({ project }) {
                         </div>
 
                         {/* Key Technical Highlights */}
-                        <div className="glass-liquid p-6 sm:p-8 rounded-3xl border border-white/10 space-y-4">
+                        <div className="glass-liquid p-5 sm:p-8 rounded-3xl border border-white/10 space-y-4">
                             <div className="flex items-center gap-2.5 text-white font-bold text-xl">
                                 <FaCheckCircle className="text-emerald-400" />
                                 <h3>Key Capabilities & Design Features</h3>

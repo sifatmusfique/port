@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { FaCode, FaAward, FaGlobe, FaArrowRight } from "react-icons/fa";
+import { FaCode, FaAward, FaGlobe, FaArrowRight, FaChessKnight } from "react-icons/fa";
 import { projects } from "@/data/projects";
 
 const About = () => {
@@ -23,6 +23,12 @@ const About = () => {
             count: "3",
             label: "YEARS OF EXPERIENCE",
             desc: "Continuous learning journey"
+        },
+        {
+            icon: <FaChessKnight />,
+            count: "FIDE",
+            label: "RATED CHESS PLAYER",
+            desc: "Strategic problem solving & calculation"
         },
     ];
 

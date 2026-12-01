@@ -1,24 +1,43 @@
-
-
 import React from "react";
 
 const BackgroundCanvas = () => {
     return (
-        <div className="fixed inset-0 w-full h-full overflow-hidden -z-10 bg-[#030014]">
-            {/* Global Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-radial from-violet-900/10 via-transparent to-transparent z-0"></div>
+        <div
+            className="fixed inset-0 w-full h-full overflow-hidden -z-10 bg-[#030014] pointer-events-none"
+            style={{ contain: "strict" }}
+        >
+            {/* Atmospheric Cosmic Glows (pure radial gradients, zero CSS filter blur) */}
+            <div
+                className="absolute -top-32 -left-32 w-[780px] h-[780px] rounded-full animate-ambient-drift"
+                style={{
+                    background: "radial-gradient(circle, rgba(88, 28, 135, 0.24) 0%, rgba(88, 28, 135, 0.08) 42%, transparent 70%)",
+                }}
+            />
+            <div
+                className="absolute top-[18%] right-[6%] w-[440px] h-[440px] rounded-full animate-ambient-drift"
+                style={{
+                    animationDelay: "3s",
+                    background: "radial-gradient(circle, rgba(29, 78, 216, 0.22) 0%, rgba(29, 78, 216, 0.06) 45%, transparent 72%)",
+                }}
+            />
+            <div
+                className="absolute bottom-[8%] left-[16%] w-[360px] h-[360px] rounded-full animate-ambient-drift"
+                style={{
+                    animationDelay: "6s",
+                    background: "radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0.05) 45%, transparent 72%)",
+                }}
+            />
 
-            {/* Moving Gradients - Multi-colored Fast Blobs */}
-            {/* Moving Gradients - Simplified as requested */}
-            <div className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-purple-900/20 rounded-full mix-blend-screen filter blur-[120px] animate-pulse-fast"></div>
-            <div className="absolute top-[20%] right-[10%] w-[300px] h-[300px] bg-blue-700/30 rounded-full mix-blend-screen filter blur-[80px] animate-pulse-fast" style={{ animationDelay: '0.5s' }}></div>
-            <div className="absolute bottom-[10%] left-[20%] w-[200px] h-[200px] bg-cyan-500/40 rounded-full mix-blend-screen filter blur-[60px] animate-pulse-fast" style={{ animationDelay: '1s' }}></div>
-
-            {/* Heartbeat Core - Kept for depth but aligned with theme */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/10 rounded-full mix-blend-screen filter blur-[120px] animate-heartbeat z-0"></div>
+            {/* Subtle Center Depth Glow */}
+            <div
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full"
+                style={{
+                    background: "radial-gradient(circle, rgba(79, 70, 229, 0.11) 0%, transparent 68%)",
+                }}
+            />
 
             {/* Fixed Grid Overlay */}
-            <div className="absolute inset-0 bg-grid-fixed z-0"></div>
+            <div className="absolute inset-0 bg-grid-fixed z-0" />
         </div>
     );
 };

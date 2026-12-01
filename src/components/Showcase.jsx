@@ -2,10 +2,37 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { FaReact, FaNodeJs, FaCode, FaAward, FaChevronDown, FaChevronUp, FaGitAlt, FaFilter, FaArrowRight } from "react-icons/fa";
-import { SiJavascript, SiPostgresql, SiMongodb, SiTailwindcss, SiNextdotjs, SiTypescript, SiPython, SiPhp, SiSqlite, SiPuppeteer, SiDocker } from "react-icons/si";
+import Link from "next/link";
+import {
+    FaReact,
+    FaNodeJs,
+    FaCode,
+    FaAward,
+    FaChevronDown,
+    FaChevronUp,
+    FaArrowRight,
+    FaGithub,
+    FaExternalLinkAlt,
+    FaTerminal,
+    FaCopy,
+    FaCheck,
+    FaStar,
+} from "react-icons/fa";
+import {
+    SiPostgresql,
+    SiTailwindcss,
+    SiNextdotjs,
+    SiTypescript,
+    SiPython,
+    SiPhp,
+    SiSqlite,
+    SiRust,
+    SiCplusplus,
+    SiKotlin,
+} from "react-icons/si";
 import { projects } from "@/data/projects";
 import ProjectSpotlightCard from "./ProjectSpotlightCard";
+import TechBadge from "./TechBadge";
 import Ripple from "./Ripple";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -17,6 +44,7 @@ const Showcase = () => {
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [showAllProjects, setShowAllProjects] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const [featuredCopied, setFeaturedCopied] = useState(false);
 
     const handleTabChange = (tabId) => {
         if (activeTab === tabId) return;
@@ -43,9 +71,21 @@ const Showcase = () => {
         ? projects
         : projects.filter((p) => p.category === selectedCategory);
 
+    const showFeaturedSpotlight = selectedCategory === "All" && filteredProjects.length > 0;
+    const featuredProject = showFeaturedSpotlight ? filteredProjects[0] : null;
+    const remainingProjects = showFeaturedSpotlight ? filteredProjects.slice(1) : filteredProjects;
+
     const displayedProjects = showAllProjects || selectedCategory !== "All"
-        ? filteredProjects
-        : filteredProjects.slice(0, 3);
+        ? remainingProjects
+        : remainingProjects.slice(0, 3);
+
+    const handleCopyFeatured = () => {
+        if (featuredProject?.command) {
+            navigator.clipboard.writeText(featuredProject.command);
+            setFeaturedCopied(true);
+            setTimeout(() => setFeaturedCopied(false), 2000);
+        }
+    };
 
     const certificates = [
         { title: "Full Stack Web Development", issuer: "Udemy", date: "2024", image: "/brain/certificate_fullstack_v2_1768770051034.png" },
@@ -54,26 +94,26 @@ const Showcase = () => {
     ];
 
     const techStack = [
+        { name: "Rust", icon: <SiRust />, color: "text-orange-400", level: "Systems" },
+        { name: "C++17", icon: <SiCplusplus />, color: "text-sky-400", level: "Systems" },
         { name: "TypeScript", icon: <SiTypescript />, color: "text-sky-400", level: "Expert" },
+        { name: "Kotlin", icon: <SiKotlin />, color: "text-violet-400", level: "Mobile" },
         { name: "React 19", icon: <FaReact />, color: "text-cyan-400", level: "Expert" },
         { name: "Next.js 16", icon: <SiNextdotjs />, color: "text-white", level: "Expert" },
         { name: "Node.js", icon: <FaNodeJs />, color: "text-emerald-400", level: "Expert" },
-        { name: "Puppeteer", icon: <SiPuppeteer />, color: "text-teal-400", level: "Specialist" },
         { name: "SQLite WAL", icon: <SiSqlite />, color: "text-blue-400", level: "Advanced" },
         { name: "PHP 8.2+", icon: <SiPhp />, color: "text-violet-400", level: "Advanced" },
         { name: "Python 3", icon: <SiPython />, color: "text-blue-400", level: "Advanced" },
         { name: "Tailwind 4", icon: <SiTailwindcss />, color: "text-cyan-300", level: "Expert" },
         { name: "PostgreSQL", icon: <SiPostgresql />, color: "text-sky-300", level: "Advanced" },
-        { name: "Docker", icon: <SiDocker />, color: "text-sky-400", level: "Proficient" },
-        { name: "Git", icon: <FaGitAlt />, color: "text-orange-400", level: "Advanced" },
     ];
 
     return (
-        <section id="portfolio" className="py-20 relative z-10">
-            <div className="max-w-7xl mx-auto px-6">
+        <section id="portfolio" className="py-16 sm:py-20 relative z-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
                 <div className="text-center mb-12" data-aos="fade-up">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-semibold mb-3">
-                        <FaCode size={11} /> Open Source & Systems
+                        <FaCode size={11} /> Open Source &amp; Systems
                     </div>
                     <h2 className="text-4xl md:text-5xl font-bold">
                         Engineering <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">Showcase</span>
@@ -139,6 +179,115 @@ const Showcase = () => {
                                     })}
                                 </div>
 
+                                {/* Featured Project #1 Spotlight Card */}
+                                {featuredProject && (
+                                    <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-[#070514]/85 backdrop-blur-md shadow-[0_0_40px_rgba(6,182,212,0.12)] grid grid-cols-1 lg:grid-cols-12 mb-8 sm:mb-10 group hover:border-cyan-400/50 transition-all duration-300 min-w-0">
+                                        <div className="lg:col-span-6 min-w-0 p-4 sm:p-6 flex items-center justify-center bg-gradient-to-br from-slate-950/90 via-[#08061c] to-[#050314] border-b lg:border-b-0 lg:border-r border-white/10">
+                                            <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-950">
+                                                <Image
+                                                    src={featuredProject.image}
+                                                    alt={featuredProject.title}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="lg:col-span-6 min-w-0 p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5">
+                                            <div className="space-y-4 min-w-0">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-semibold">
+                                                        <FaStar size={11} className="text-amber-300" />
+                                                        Featured #1
+                                                    </span>
+                                                    {featuredProject.badge && (
+                                                        <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-gray-200 text-xs font-semibold">
+                                                            {featuredProject.badge}
+                                                        </span>
+                                                    )}
+                                                    <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-300 text-xs font-mono uppercase tracking-wider">
+                                                        {featuredProject.category}
+                                                    </span>
+                                                </div>
+
+                                                <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight group-hover:text-cyan-300 transition-colors">
+                                                    {featuredProject.title}
+                                                </h3>
+
+                                                <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                                    {featuredProject.description}
+                                                </p>
+
+                                                {featuredProject.metrics && featuredProject.metrics.length > 0 && (
+                                                    <div className="grid grid-cols-3 gap-2 sm:gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                                                        {featuredProject.metrics.map((metric, i) => (
+                                                            <div key={i} className="text-center min-w-0 px-1">
+                                                                <div className="text-[11px] text-gray-400 uppercase tracking-wider font-medium truncate">
+                                                                    {metric.label}
+                                                                </div>
+                                                                <div className="text-xs sm:text-sm font-bold text-cyan-300 mt-0.5 truncate">
+                                                                    {metric.value}
+                                                                </div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                )}
+
+                                                <div className="flex flex-wrap gap-1.5">
+                                                    {featuredProject.tech.map((t, i) => (
+                                                        <TechBadge key={i} name={t} size="sm" />
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="space-y-4 pt-1 min-w-0">
+                                                {featuredProject.command && (
+                                                    <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-black/55 border border-white/10 text-xs text-gray-300 font-mono min-w-0">
+                                                        <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+                                                            <FaTerminal className="text-cyan-400 flex-shrink-0 text-[11px]" />
+                                                            <span className="truncate text-gray-300 select-all">{featuredProject.command}</span>
+                                                        </div>
+                                                        <button
+                                                            onClick={handleCopyFeatured}
+                                                            title="Copy command"
+                                                            className="text-gray-400 hover:text-white transition-colors flex-shrink-0 p-1 rounded hover:bg-white/10"
+                                                        >
+                                                            {featuredCopied ? (
+                                                                <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-sans font-semibold">
+                                                                    <FaCheck size={11} /> Copied
+                                                                </span>
+                                                            ) : (
+                                                                <FaCopy size={12} />
+                                                            )}
+                                                        </button>
+                                                    </div>
+                                                )}
+
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                    <Link
+                                                        href={`/project/${featuredProject.id}`}
+                                                        className="w-full px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-semibold text-sm hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all flex items-center justify-center gap-2"
+                                                    >
+                                                        <span>View Case Study</span>
+                                                        <FaArrowRight size={12} />
+                                                    </Link>
+                                                    <a
+                                                        href={featuredProject.links.github}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="w-full px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400/50 text-gray-200 hover:text-white font-semibold text-sm transition-all flex items-center justify-center gap-2"
+                                                    >
+                                                        <FaGithub size={15} />
+                                                        <span>GitHub Repo</span>
+                                                        <FaExternalLinkAlt size={11} />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
                                 {/* Projects Grid */}
                                 <div id="showcase-projects" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
                                     {displayedProjects.map((project, index) => (
@@ -150,8 +299,8 @@ const Showcase = () => {
                                     ))}
                                 </div>
 
-                                {/* Expand/Collapse Button (only shown for "All" when more than 3) */}
-                                {selectedCategory === "All" && filteredProjects.length > 3 && (
+                                {/* Expand/Collapse Button (only shown for "All" when more than 3 remaining) */}
+                                {selectedCategory === "All" && remainingProjects.length > 3 && (
                                     <div className="flex justify-center">
                                         <button
                                             onClick={() => {
@@ -238,7 +387,7 @@ const Showcase = () => {
                                         href="#skills"
                                         className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-600/20 hover:from-cyan-500/30 hover:to-blue-600/30 border border-cyan-400/40 text-cyan-300 hover:text-white font-semibold text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all group"
                                     >
-                                        <span>Explore Full Interactive Skills Matrix & Capabilities</span>
+                                        <span>Explore Full Interactive Skills Matrix &amp; Capabilities</span>
                                         <FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                                     </a>
                                 </div>

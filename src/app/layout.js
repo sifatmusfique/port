@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AosInit from "@/components/AosInit";
 import BackgroundCanvas from "@/components/BackgroundCanvas";
@@ -7,7 +7,9 @@ import AIAgent from "@/components/AIAgent";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const inter = Inter({ subsets: ["latin"], display: 'swap' });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const plusJakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", weight: ["500", "600", "700", "800"], variable: "--font-display" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: "swap", weight: ["400", "500", "600"], variable: "--font-mono" });
 
 export const metadata = {
   metadataBase: new URL('https://sifatmusfique.dev'),
@@ -425,7 +427,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className="dark overflow-x-hidden">
+    <html lang="en" className={`dark overflow-x-hidden ${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

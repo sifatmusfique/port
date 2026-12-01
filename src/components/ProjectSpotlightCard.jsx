@@ -37,7 +37,7 @@ export default function ProjectSpotlightCard({ project, index }) {
             onMouseMove={handleMouseMove}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="group relative rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between border border-white/10 bg-[#070514]/80 backdrop-blur-xl hover:border-cyan-500/40 hover:shadow-[0_0_35px_rgba(6,182,212,0.15)]"
+            className="group relative rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between border border-white/10 bg-[#070514]/80 backdrop-blur-xl hover:border-cyan-500/40 hover:shadow-[0_0_35px_rgba(6,182,212,0.15)] min-w-0"
             style={{ animationDelay: `${index * 80}ms` }}
         >
             {/* Dynamic Mouse Spotlight Glow */}
@@ -91,7 +91,7 @@ export default function ProjectSpotlightCard({ project, index }) {
                     {project.metrics && project.metrics.length > 0 && (
                         <div className="grid grid-cols-3 gap-2 py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
                             {project.metrics.map((metric, i) => (
-                                <div key={i} className="text-center">
+                                <div key={i} className="text-center min-w-0">
                                     <div className="text-[10px] text-gray-400 uppercase tracking-wider font-medium truncate">
                                         {metric.label}
                                     </div>
@@ -113,8 +113,8 @@ export default function ProjectSpotlightCard({ project, index }) {
                     {/* Quick Command Snippet (if available) */}
                     {project.command && (
                         <div className="pt-1">
-                            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/50 border border-white/10 text-xs text-gray-300 font-mono group/cmd">
-                                <div className="flex items-center gap-2 truncate pr-2">
+                            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/50 border border-white/10 text-xs text-gray-300 font-mono group/cmd min-w-0">
+                                <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden pr-2">
                                     <FaTerminal className="text-cyan-400 flex-shrink-0 text-[10px]" />
                                     <span className="truncate text-gray-400 select-all">{project.command}</span>
                                 </div>
