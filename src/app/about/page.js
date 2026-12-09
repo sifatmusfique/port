@@ -18,19 +18,35 @@ export default function AboutPage() {
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
-                        "itemListElement": [
+                        "@graph": [
                             {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://sifatmusfique.dev"
+                                "@type": "BreadcrumbList",
+                                "itemListElement": [
+                                    {
+                                        "@type": "ListItem",
+                                        "position": 1,
+                                        "name": "Home",
+                                        "item": "https://sifatmusfique.dev"
+                                    },
+                                    {
+                                        "@type": "ListItem",
+                                        "position": 2,
+                                        "name": "About",
+                                        "item": "https://sifatmusfique.dev/about"
+                                    }
+                                ]
                             },
                             {
-                                "@type": "ListItem",
-                                "position": 2,
-                                "name": "About",
-                                "item": "https://sifatmusfique.dev/about"
+                                "@type": "ProfilePage",
+                                "@id": "https://sifatmusfique.dev/about#profilepage",
+                                "url": "https://sifatmusfique.dev/about",
+                                "name": "About Sifat Musfique | Software Developer & Researcher",
+                                "isPartOf": {
+                                    "@id": "https://sifatmusfique.dev/#website"
+                                },
+                                "mainEntity": {
+                                    "@id": "https://sifatmusfique.dev/#person"
+                                }
                             }
                         ]
                     })

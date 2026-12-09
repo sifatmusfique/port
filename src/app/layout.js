@@ -185,6 +185,11 @@ export default function RootLayout({ children }) {
             "@type": "PropertyValue",
             "propertyID": "OpenAlex",
             "value": "A5125657845"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "IMDb",
+            "value": "nm18221523"
           }
         ],
         "knowsAbout": [
@@ -237,6 +242,7 @@ export default function RootLayout({ children }) {
           "https://www.researchgate.net/profile/Sifat-Musfique",
           "https://www.webofscience.com/wos/author/record/PNI-3967-2026",
           "https://ratings.fide.com/profile/315105339",
+          "https://www.imdb.com/name/nm18221523/",
           "https://www.crunchbase.com/person/sifat-musfique",
           "https://github.com/sifatmusfique",
           "https://www.linkedin.com/in/sifatmusfique-dev",
@@ -246,7 +252,9 @@ export default function RootLayout({ children }) {
           "https://codeforces.com/profile/sifatmusfique",
           "https://stackoverflow.com/users/32314667/sifat-musfique",
           "https://hackernoon.com/u/sifatmusfique",
-          "https://varendra.academia.edu/SifatMusfique"
+          "https://varendra.academia.edu/SifatMusfique",
+          "https://www.instagram.com/sifat.musfique/",
+          "https://www.facebook.com/sifatmusfique/"
         ]
       }
     ]
