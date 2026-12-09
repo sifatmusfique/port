@@ -17,7 +17,7 @@ import {
 } from "react-icons/fa";
 import TechBadge from "./TechBadge";
 
-export default function ProjectDetailInteractive({ project }) {
+export default function ProjectDetailInteractive({ project, otherProjects = [] }) {
     const [copied, setCopied] = useState(false);
     const [activeArchStep, setActiveArchStep] = useState(0);
 
@@ -234,6 +234,39 @@ export default function ProjectDetailInteractive({ project }) {
                         </div>
                     </div>
                 </div>
+
+                {/* More Engineering Projects (Internal Linking) */}
+                {otherProjects.length > 0 && (
+                    <section className="pt-8 border-t border-white/10 space-y-5">
+                        <div className="flex items-center justify-between gap-4">
+                            <h2 className="text-xl sm:text-2xl font-bold text-white">
+                                More Engineering Projects
+                            </h2>
+                            <Link
+                                href="/portfolio"
+                                className="text-xs sm:text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                            >
+                                View All Projects &rarr;
+                            </Link>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                            {otherProjects.map((p) => (
+                                <Link
+                                    key={p.id}
+                                    href={`/project/${p.id}`}
+                                    className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 hover:bg-cyan-500/5 transition-all group"
+                                >
+                                    <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 block mb-1">
+                                        {p.category}
+                                    </span>
+                                    <span className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors block truncate">
+                                        {p.title}
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                )}
             </div>
         </main>
     );

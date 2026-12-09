@@ -1,7 +1,9 @@
 import React from 'react';
 import { projects } from '@/data/projects';
-import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import ProjectDetailInteractive from '@/components/ProjectDetailInteractive';
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return projects.map((project) => ({
@@ -38,15 +40,12 @@ export default async function ProjectDetails({ params }) {
     const project = projects.find((p) => p.id === id);
 
     if (!project) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center text-center p-6">
-                <h1 className="text-3xl font-bold text-gray-200 mb-4">Project Not Found</h1>
-                <Link href="/#portfolio" className="px-6 py-2.5 bg-cyan-500 rounded-full text-white hover:bg-cyan-600 transition-colors font-medium">
-                    Return to Projects
-                </Link>
-            </div>
-        );
+        notFound();
     }
+
+    const otherProjects = projects
+        .filter((p) => p.id !== project.id)
+        .map(({ id, title, category }) => ({ id, title, category }));
 
     return (
         <>
@@ -97,7 +96,7 @@ export default async function ProjectDetails({ params }) {
                     })
                 }}
             />
-            <ProjectDetailInteractive project={project} />
+            <ProjectDetailInteractive project={project} otherProjects={otherProjects} />
         </>
     );
 }

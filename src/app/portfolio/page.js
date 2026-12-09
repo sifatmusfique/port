@@ -43,7 +43,7 @@ export default function PortfolioPage() {
                     Back to Home
                 </Link>
             </div>
-            <Showcase />
+            <Showcase defaultShowAll />
             <SkillsSection />
         </main>
     );

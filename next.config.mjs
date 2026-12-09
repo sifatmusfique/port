@@ -4,19 +4,6 @@ const nextConfig = {
     images: {
         formats: ['image/avif', 'image/webp'],
     },
-    async headers() {
-        return [
-            {
-                source: '/:path*',
-                headers: [
-                    {
-                        key: 'Vary',
-                        value: 'User-Agent',
-                    },
-                ],
-            },
-        ];
-    },
 
     async redirects() {
         return [

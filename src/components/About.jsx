@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FaCode, FaAward, FaGlobe, FaArrowRight, FaChessKnight } from "react-icons/fa";
 import { projects } from "@/data/projects";
 
@@ -50,9 +51,9 @@ const About = () => {
                         </p>
 
                         <div className="flex flex-wrap gap-4 items-center">
-                            <a href="resume.pdf" download className="bg-white/5 px-6 py-3 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all font-medium text-cyan-400 hover:text-cyan-300">
-                                Download CV
-                            </a>
+                            <Link href="/contact" className="bg-white/5 px-6 py-3 rounded-xl border border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all font-medium text-cyan-400 hover:text-cyan-300">
+                                Request CV
+                            </Link>
                             <a href="#portfolio" className="bg-white/5 px-6 py-3 rounded-xl border border-white/10 hover:border-fuchsia-500/50 hover:bg-fuchsia-500/10 hover:shadow-[0_0_20px_rgba(192,38,211,0.3)] transition-all font-medium text-gray-300 hover:text-fuchsia-300 flex items-center gap-2">
                                 <FaCode /> View Projects
                             </a>

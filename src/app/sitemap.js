@@ -1,12 +1,14 @@
 import { projects } from '@/data/projects';
 
+const LAST_MODIFIED = '2026-12-09';
+
 export default function sitemap() {
     const baseUrl = 'https://sifatmusfique.dev';
 
     // Get all project routes
     const projectRoutes = projects.map((project) => ({
         url: `${baseUrl}/project/${project.id}`,
-        lastModified: new Date(),
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'monthly',
         priority: 0.8,
         images: [
@@ -18,8 +20,8 @@ export default function sitemap() {
     const routes = [
         {
             url: baseUrl,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
+            lastModified: LAST_MODIFIED,
+            changeFrequency: 'weekly',
             priority: 1,
             images: [
                 'https://sifatmusfique.dev/photos/Sifat_Musfique.png',
@@ -35,31 +37,25 @@ export default function sitemap() {
         },
         {
             url: `${baseUrl}/about`,
-            lastModified: new Date(),
+            lastModified: LAST_MODIFIED,
             changeFrequency: 'monthly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/portfolio`,
-            lastModified: new Date(),
+            lastModified: LAST_MODIFIED,
             changeFrequency: 'monthly',
             priority: 0.8,
         },
         {
             url: `${baseUrl}/contact`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/privacy`,
-            lastModified: new Date(),
+            lastModified: LAST_MODIFIED,
             changeFrequency: 'yearly',
             priority: 0.5,
         },
         {
             url: `${baseUrl}/press`,
-            lastModified: new Date(),
+            lastModified: LAST_MODIFIED,
             changeFrequency: 'monthly',
             priority: 0.8,
             images: [
@@ -72,7 +68,7 @@ export default function sitemap() {
         },
         {
             url: `${baseUrl}/research/faas-benchmarks`,
-            lastModified: new Date(),
+            lastModified: LAST_MODIFIED,
             changeFrequency: 'monthly',
             priority: 0.8,
         },

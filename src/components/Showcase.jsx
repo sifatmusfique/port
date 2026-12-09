@@ -39,10 +39,10 @@ import "aos/dist/aos.css";
 
 const categories = ["All", "Systems & Backend", "Security & Automation", "Full Stack", "Frontend"];
 
-const Showcase = () => {
+const Showcase = ({ defaultShowAll = false }) => {
     const [activeTab, setActiveTab] = useState("projects");
     const [selectedCategory, setSelectedCategory] = useState("All");
-    const [showAllProjects, setShowAllProjects] = useState(false);
+    const [showAllProjects, setShowAllProjects] = useState(defaultShowAll);
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [featuredCopied, setFeaturedCopied] = useState(false);
 
