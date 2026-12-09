@@ -56,9 +56,13 @@ const Showcase = ({ defaultShowAll = false }) => {
     };
 
     React.useEffect(() => {
-        setTimeout(() => {
+        if (window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches) {
+            return;
+        }
+        const timer = setTimeout(() => {
             AOS.refresh();
         }, 300);
+        return () => clearTimeout(timer);
     }, [activeTab, showAllProjects, selectedCategory]);
 
     const tabs = [
@@ -122,7 +126,7 @@ const Showcase = ({ defaultShowAll = false }) => {
 
                 {/* Primary Section Tabs */}
                 <div className="flex justify-center mb-10" data-aos="fade-up" data-aos-delay="100">
-                    <div className="flex flex-wrap justify-center gap-2 p-1.5 bg-white/5 rounded-2xl md:rounded-full border border-white/10 backdrop-blur-md shadow-2xl">
+                    <div className="flex flex-wrap justify-center gap-2 p-1.5 bg-[#09071a]/80 rounded-2xl md:rounded-full border border-white/10 shadow-2xl">
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
@@ -181,7 +185,7 @@ const Showcase = ({ defaultShowAll = false }) => {
 
                                 {/* Featured Project #1 Spotlight Card */}
                                 {featuredProject && (
-                                    <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-[#070514]/85 backdrop-blur-md shadow-[0_0_40px_rgba(6,182,212,0.12)] grid grid-cols-1 lg:grid-cols-12 mb-8 sm:mb-10 group hover:border-cyan-400/50 transition-all duration-300 min-w-0">
+                                    <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-[#09071a]/92 shadow-[0_0_40px_rgba(6,182,212,0.12)] grid grid-cols-1 lg:grid-cols-12 mb-8 sm:mb-10 group hover:border-cyan-400/50 transition-colors duration-300 min-w-0">
                                         <div className="lg:col-span-6 min-w-0 p-4 sm:p-6 flex items-center justify-center bg-gradient-to-br from-slate-950/90 via-[#08061c] to-[#050314] border-b lg:border-b-0 lg:border-r border-white/10">
                                             <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-950">
                                                 <Image
@@ -223,7 +227,7 @@ const Showcase = ({ defaultShowAll = false }) => {
                                                     <div className="grid grid-cols-3 gap-2 sm:gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
                                                         {featuredProject.metrics.map((metric, i) => (
                                                             <div key={i} className="text-center min-w-0 px-1">
-                                                                <div className="text-[11px] text-gray-400 uppercase tracking-wider font-medium truncate">
+                                                                <div className="text-[10px] sm:text-[11px] leading-tight text-gray-400 uppercase tracking-normal sm:tracking-wider font-medium">
                                                                     {metric.label}
                                                                 </div>
                                                                 <div className="text-xs sm:text-sm font-bold text-cyan-300 mt-0.5 truncate">

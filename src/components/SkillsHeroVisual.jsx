@@ -113,7 +113,12 @@ export default function SkillsHeroVisual() {
             }}
         >
             {/* Outer Subtle Ambient Glow */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-600/10 to-fuchsia-500/20 blur-3xl -z-10 animate-pulse-slow" />
+            <div
+                className="absolute inset-0 rounded-full -z-10 pointer-events-none"
+                style={{
+                    background: "radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(79, 70, 229, 0.08) 45%, transparent 72%)",
+                }}
+            />
 
             {/* Orbit Ring 1 - Inner */}
             <div className="absolute w-[280px] h-[280px] rounded-full border border-cyan-500/20 border-dashed animate-spin-reverse opacity-70 pointer-events-none" />
@@ -153,10 +158,10 @@ export default function SkillsHeroVisual() {
                                 onClick={() => setActiveSkill(skill)}
                                 onMouseEnter={() => setActiveSkill(skill)}
                                 aria-label={`Skill: ${skill.name}`}
-                                className={`group/node relative p-2.5 sm:p-3 rounded-2xl backdrop-blur-xl border transition-all duration-300 flex items-center justify-center cursor-pointer shadow-lg animate-counter-rotate ${
+                                className={`group/node relative p-2.5 sm:p-3 rounded-2xl border transition-all duration-300 flex items-center justify-center cursor-pointer shadow-lg animate-counter-rotate ${
                                     isSelected
-                                        ? "scale-125 border-cyan-400 bg-cyan-950/80 shadow-[0_0_25px_rgba(6,182,212,0.6)]"
-                                        : "scale-100 border-white/10 bg-[#070514]/80 hover:scale-115 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+                                        ? "scale-125 border-cyan-400 bg-[#0b1f33]/95 shadow-[0_0_25px_rgba(6,182,212,0.5)]"
+                                        : "scale-100 border-white/10 bg-[#0b0822]/92 hover:scale-115 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]"
                                 }`}
                                 style={{
                                     backgroundColor: isSelected ? skill.bg : undefined,
@@ -180,7 +185,7 @@ export default function SkillsHeroVisual() {
 
             {/* Central Holographic Reactor Core */}
             <div
-                className="relative z-10 w-44 h-44 rounded-3xl p-5 flex flex-col items-center justify-center text-center backdrop-blur-2xl border border-white/15 bg-gradient-to-b from-[#0e0a29]/90 to-[#040212]/95 shadow-[0_0_45px_rgba(112,66,248,0.35)] transition-transform duration-300"
+                className="relative z-10 w-44 h-44 rounded-3xl p-5 flex flex-col items-center justify-center text-center border border-white/15 bg-gradient-to-b from-[#0e0a29]/95 to-[#040212]/98 shadow-[0_0_45px_rgba(112,66,248,0.3)] transition-transform duration-300"
                 style={{
                     transform: `translate(${mousePos.x}px, ${mousePos.y}px)`,
                 }}
@@ -216,13 +221,13 @@ export default function SkillsHeroVisual() {
             </div>
 
             {/* Floating Live Badge Top Right */}
-            <div className="absolute top-2 right-0 px-3 py-1.5 rounded-xl bg-black/60 border border-purple-500/30 backdrop-blur-md shadow-lg text-[11px] text-gray-300 flex items-center gap-2 pointer-events-none animate-float">
+            <div className="absolute top-2 right-0 px-3 py-1.5 rounded-xl bg-black/80 border border-purple-500/30 shadow-lg text-[11px] text-gray-300 flex items-center gap-2 pointer-events-none animate-float">
                 <FaShieldAlt className="text-purple-400 text-xs" />
                 <span>Rust &amp; C++17 Systems</span>
             </div>
 
             {/* Floating Live Badge Bottom Left */}
-            <div className="absolute bottom-2 left-0 px-3 py-1.5 rounded-xl bg-black/60 border border-cyan-500/30 backdrop-blur-md shadow-lg text-[11px] text-gray-300 flex items-center gap-2 pointer-events-none animate-float animation-delay-2000">
+            <div className="absolute bottom-2 left-0 px-3 py-1.5 rounded-xl bg-black/80 border border-cyan-500/30 shadow-lg text-[11px] text-gray-300 flex items-center gap-2 pointer-events-none animate-float animation-delay-2000">
                 <FaMicrochip className="text-cyan-400 text-xs" />
                 <span>Zero-Redis &amp; SAF Engines</span>
             </div>

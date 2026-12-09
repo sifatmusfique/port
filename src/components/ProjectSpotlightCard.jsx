@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaGithub, FaExternalLinkAlt, FaArrowRight, FaTerminal, FaCheck, FaCopy } from "react-icons/fa";
@@ -8,16 +8,27 @@ import TechBadge from "./TechBadge";
 
 export default function ProjectSpotlightCard({ project, index }) {
     const [copied, setCopied] = useState(false);
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-    const [isHovered, setIsHovered] = useState(false);
     const cardRef = useRef(null);
+    const rafRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (rafRef.current !== null) {
+                cancelAnimationFrame(rafRef.current);
+            }
+        };
+    }, []);
 
     const handleMouseMove = (e) => {
-        if (!cardRef.current) return;
-        const rect = cardRef.current.getBoundingClientRect();
-        setMousePosition({
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top,
+        if (!cardRef.current || rafRef.current !== null) return;
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+        rafRef.current = requestAnimationFrame(() => {
+            rafRef.current = null;
+            if (!cardRef.current) return;
+            const rect = cardRef.current.getBoundingClientRect();
+            cardRef.current.style.setProperty("--mx", `${clientX - rect.left}px`);
+            cardRef.current.style.setProperty("--my", `${clientY - rect.top}px`);
         });
     };
 
@@ -35,18 +46,14 @@ export default function ProjectSpotlightCard({ project, index }) {
         <div
             ref={cardRef}
             onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            className="group relative rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between border border-white/10 bg-[#070514]/80 backdrop-blur-xl hover:border-cyan-500/40 hover:shadow-[0_0_35px_rgba(6,182,212,0.15)] min-w-0"
+            className="group relative rounded-2xl overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-2 flex flex-col justify-between border border-white/10 bg-[#09071a]/92 hover:border-cyan-500/40 hover:shadow-[0_0_35px_rgba(6,182,212,0.15)] min-w-0"
             style={{ animationDelay: `${index * 80}ms` }}
         >
-            {/* Dynamic Mouse Spotlight Glow */}
+            {/* Dynamic Mouse Spotlight Glow (CSS variable driven — zero React re-renders) */}
             <div
                 className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 style={{
-                    background: isHovered
-                        ? `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(56, 189, 248, 0.12), transparent 70%)`
-                        : "none",
+                    background: "radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.12), transparent 70%)",
                 }}
             />
 
@@ -58,19 +65,19 @@ export default function ProjectSpotlightCard({ project, index }) {
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-90 group-hover:brightness-100"
+                        className="object-cover group-hover:scale-105 transition-[transform,opacity] duration-500 opacity-90 group-hover:opacity-100"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070514] via-[#070514]/30 to-transparent" />
 
                     {/* Floating Badge */}
                     {project.badge && (
-                        <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-cyan-500/30 text-cyan-300 text-xs font-semibold shadow-lg flex items-center gap-1.5">
+                        <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/75 border border-cyan-500/30 text-cyan-300 text-xs font-semibold shadow-lg flex items-center gap-1.5">
                             {project.badge}
                         </div>
                     )}
 
                     {/* Category Pill */}
-                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/10 text-gray-300 text-[11px] font-medium">
+                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-md bg-black/75 border border-white/10 text-gray-300 text-[11px] font-medium">
                         {project.category}
                     </div>
                 </div>
@@ -92,7 +99,7 @@ export default function ProjectSpotlightCard({ project, index }) {
                         <div className="grid grid-cols-3 gap-2 py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
                             {project.metrics.map((metric, i) => (
                                 <div key={i} className="text-center min-w-0">
-                                    <div className="text-[10px] text-gray-400 uppercase tracking-wider font-medium truncate">
+                                    <div className="text-[10px] leading-tight text-gray-400 uppercase tracking-normal sm:tracking-wider font-medium">
                                         {metric.label}
                                     </div>
                                     <div className="text-xs font-bold text-cyan-300 mt-0.5 truncate">

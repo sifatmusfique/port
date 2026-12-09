@@ -404,7 +404,7 @@ export default function SkillsSection() {
                     data-aos-delay="150"
                 >
                     {/* Category Filter Tabs */}
-                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 p-1.5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-xl">
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 p-1.5 rounded-2xl bg-[#09071a]/90 border border-white/10">
                         {categories.map((cat) => {
                             const Icon = cat.icon;
                             const isActive = selectedCategory === cat.id;
@@ -434,11 +434,14 @@ export default function SkillsSection() {
                     <div className="relative w-full lg:w-72">
                         <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs" />
                         <input
+                            id="skills-search"
+                            name="skills-search"
                             type="text"
+                            aria-label="Search skills"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search skill, engine, or tool..."
-                            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all backdrop-blur-md"
+                            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#09071a]/90 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-colors"
                         />
                         {searchQuery && (
                             <button
@@ -461,12 +464,10 @@ export default function SkillsSection() {
                             <div
                                 key={skill.name}
                                 onClick={() => setInspectedSkill(isInspected ? null : skill)}
-                                data-aos="fade-up"
-                                data-aos-delay={(index % 6) * 50}
-                                className={`group relative rounded-2xl p-5 border transition-all duration-300 cursor-pointer flex flex-col justify-between backdrop-blur-xl ${
+                                className={`group relative rounded-2xl p-5 border transition-[transform,border-color,box-shadow] duration-300 cursor-pointer flex flex-col justify-between ${
                                     isInspected
                                         ? "bg-[#0b0824] border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.3)] -translate-y-1.5"
-                                        : "bg-[#060417]/80 border-white/10 hover:border-cyan-500/40 hover:-translate-y-1.5 hover:shadow-[0_0_25px_rgba(6,182,212,0.15)]"
+                                        : "bg-[#09071a]/92 border-white/10 hover:border-cyan-500/40 hover:-translate-y-1.5 hover:shadow-[0_0_25px_rgba(6,182,212,0.15)]"
                                 }`}
                             >
                                 {/* Glow Accent on hover */}

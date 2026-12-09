@@ -106,9 +106,9 @@ h1, h2, h3 {
 
 /* Glassmorphism Utilities */
 .glass-nav {
-  background: rgba(6, 4, 24, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(6, 4, 24, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
   transform: translateZ(0);
@@ -117,16 +117,9 @@ h1, h2, h3 {
 
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  /* Tech Pill Style: bg-white/5 */
-  backdrop-filter: blur(12px);
-  /* Tech Pill Style: backdrop-blur-md */
+  background: rgba(9, 7, 28, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  /* Tech Pill Style: border-white/10 */
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  /* Kept shadow for card depth */
-  transform: translateZ(0);
-  /* Force GPU Layer */
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 /* Hover Gradient Animation */
@@ -151,13 +144,9 @@ h1, h2, h3 {
 
 /* Liquid Glass Effect */
 .glass-liquid {
-  background: rgba(7, 5, 24, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(9, 7, 28, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  transform: translateZ(0);
-  /* Force GPU Layer */
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.09);
   z-index: 20;
 }
 
@@ -309,11 +298,15 @@ h1, h2, h3 {
   body {
     scrollbar-width: none;
   }
+}
 
-  .glass-liquid,
-  .glass-card {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+@media (max-width: 767px) {
+  #skills,
+  #portfolio,
+  #press,
+  #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 850px;
   }
 }
 
@@ -354,15 +347,14 @@ h1, h2, h3 {
 }
 
 /* Optimize AOS animations and prevent CLS */
-[data-aos] {
+html[data-aos-easing] [data-aos] {
   opacity: 0;
   visibility: hidden;
   transition-property: opacity, transform;
-  will-change: transform, opacity;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-[data-aos].aos-animate {
+html[data-aos-easing] [data-aos].aos-animate {
   opacity: 1;
   visibility: visible;
 }

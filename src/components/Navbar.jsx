@@ -63,16 +63,15 @@ const Navbar = () => {
 
     return (
         <nav
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-in-out ${
+            className={`fixed top-0 left-0 w-full z-50 pt-3 px-4 transition-transform duration-200 ease-out ${
                 isVisible ? "translate-y-0" : "-translate-y-full"
-            } ${isScrolled ? "pt-3 px-4" : "pt-0 px-0"}`}
-            style={{ willChange: "transform" }}
+            }`}
         >
             <div
-                className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+                className={`max-w-6xl mx-auto px-5 sm:px-6 h-[60px] rounded-full flex items-center justify-between transition-[background-color,border-color,box-shadow] duration-200 ${
                     isScrolled
-                        ? "max-w-5xl px-5 sm:px-6 h-[58px] rounded-full glass-nav"
-                        : "max-w-7xl px-6 h-[72px] bg-transparent"
+                        ? "glass-nav"
+                        : "bg-transparent border border-transparent"
                 }`}
             >
                 {/* Logo */}

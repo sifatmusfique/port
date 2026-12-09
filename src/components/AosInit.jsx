@@ -6,9 +6,10 @@ import "aos/dist/aos.css";
 
 export default function AosInit() {
     useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
-        }
+        const shouldDisable = () =>
+            window.innerWidth < 768 ||
+            window.matchMedia("(pointer: coarse)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         AOS.init({
             duration: 700,
@@ -18,15 +19,20 @@ export default function AosInit() {
             mirror: false,
             anchorPlacement: "top-bottom",
             offset: 20,
+            disable: shouldDisable,
         });
 
-        AOS.refresh();
+        if (!shouldDisable()) {
+            AOS.refresh();
+        }
 
         let resizeTimer = null;
         const handleResize = () => {
             if (resizeTimer) clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
-                AOS.refresh();
+                if (!shouldDisable()) {
+                    AOS.refresh();
+                }
             }, 200);
         };
 
