@@ -178,6 +178,11 @@ export default function RootLayout({ children }) {
           },
           {
             "@type": "PropertyValue",
+            "propertyID": "VIAF",
+            "value": "254179333186909721377"
+          },
+          {
+            "@type": "PropertyValue",
             "propertyID": "FIDE",
             "value": "315105339"
           },
@@ -236,6 +241,7 @@ export default function RootLayout({ children }) {
         "sameAs": [
           "https://www.wikidata.org/wiki/Q138683248",
           "https://isni.org/isni/0000000530071472",
+          "https://viaf.org/viaf/254179333186909721377",
           "https://orcid.org/0009-0009-6985-3080",
           "https://openalex.org/authors/A5125657845",
           "https://scholar.google.com/citations?user=LsO3KMsAAAAJ",

@@ -54,6 +54,13 @@ const Press = () => {
             icon: <FaUniversity className="text-3xl text-cyan-400" aria-label="University Icon" />,
             items: [
                 {
+                    title: "Cache-Friendly Custom Memory Pools vs. Standard Heap Allocators for High-Frequency In-Memory Data Structures: An Empirical Study",
+                    source: "Zenodo (DOI: 10.5281/zenodo.25458274)",
+                    desc: "An empirical benchmark study comparing cache-friendly custom memory pools against standard heap allocators for high-frequency in-memory data structures.",
+                    link: "https://doi.org/10.5281/zenodo.25458274",
+                    highlight: "Preprint · Dec 2026"
+                },
+                {
                     title: "Formula-as-a-Service (FaaS)",
                     source: "ResearchGate",
                     desc: "Developed a distributed cloud API architecture that optimizes mathematical computation latency by 40%.",
@@ -99,7 +106,7 @@ const Press = () => {
         }
     ];
 
-    const lastUpdated = "March 21, 2026";
+    const lastUpdated = "December 26, 2026";
 
     return (
         <section id="press" className="py-20 relative z-10">
