@@ -193,6 +193,16 @@ export default function RootLayout({ children }) {
           },
           {
             "@type": "PropertyValue",
+            "propertyID": "Semantic Scholar",
+            "value": "2603854752"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "Loop",
+            "value": "3413455"
+          },
+          {
+            "@type": "PropertyValue",
             "propertyID": "IMDb",
             "value": "nm18221523"
           }
@@ -247,6 +257,8 @@ export default function RootLayout({ children }) {
           "https://scholar.google.com/citations?user=LsO3KMsAAAAJ",
           "https://www.researchgate.net/profile/Sifat-Musfique",
           "https://www.webofscience.com/wos/author/record/PNI-3967-2026",
+          "https://www.semanticscholar.org/author/Sifat-Musfique/2603854752",
+          "https://loop.frontiersin.org/people/3413455/overview",
           "https://ratings.fide.com/profile/315105339",
           "https://www.imdb.com/name/nm18221523/",
           "https://www.crunchbase.com/person/sifat-musfique",
